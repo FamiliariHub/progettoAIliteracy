@@ -48,9 +48,6 @@
   .orig p{text-align:justify;margin:0 0 12px}
   .verse{font-family:Georgia,'Times New Roman',serif;font-style:italic;border-left:4px solid var(--blue);padding:4px 0 4px 14px;margin:8px 0 2px}
   .mod{margin:0 0 14px;padding-left:18px;color:var(--ink)}
-  .listen{display:inline-flex;align-items:center;gap:6px;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:6px 6px 10px 0}
-  .listen:hover{filter:brightness(1.08)}
-  .listen.stop{background:var(--rose)}
   .a2{background:#f2fbf6;border:2px dashed #7bbf9a;border-radius:16px;padding:20px 22px;margin:14px 0}
   .a2 p{font-size:16px}
   .gloss{font-size:13px;color:var(--muted);background:#fff;border-radius:8px;padding:8px 12px;border:1px solid var(--line)}
@@ -73,6 +70,13 @@
   .tl .ev b{display:block;color:var(--navy);font-size:14px}
   .tl .ev .dot{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--blue);margin:20px auto 6px}
   .tl .ev.hot .dot{border-color:var(--rose);background:var(--rose)}
+  /* timeline verticale: niente sovrapposizioni su nessuno schermo */
+  .tl{display:flex;flex-direction:column;gap:14px;padding:6px 0 6px 26px;border-left:4px solid var(--blue);margin-left:8px}
+  .tl .bar{display:none}
+  .tl .ev{position:relative;left:auto!important;top:auto;transform:none;width:auto;text-align:left;font-size:15px;background:var(--soft);border-radius:12px;padding:10px 14px}
+  .tl .ev b{display:inline;margin-right:8px;font-size:15px}
+  .tl .ev .dot{position:absolute;left:-38px;top:14px;margin:0;width:18px;height:18px}
+  .tl .ev.hot{background:#fdf0ed}
   /* quiz */
   .q{background:var(--soft);border-radius:14px;padding:16px 18px;margin:12px 0}
   .q .opts button{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0;cursor:pointer;font:inherit;font-size:15px}
@@ -98,7 +102,7 @@
   .fin .trophy{font-size:64px;display:inline-block;animation:bob 2s ease-in-out infinite}
   footer{text-align:center;color:#8a949e;font-size:13px;padding:22px}
   @media(max-width:700px){.hero h1{font-size:27px}section{padding:22px 18px}.orig{padding:16px}.tl .ev{width:90px;font-size:11px}}
-  @media print{nav,.progress,.ctrls,.listen,.cta{display:none}.panel{display:block!important}section{box-shadow:none;break-inside:avoid}}
+  @media print{nav,.progress,.ctrls,.cta{display:none}.panel{display:block!important}section{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -202,11 +206,6 @@
 
   <div class="call">Sfida: scrivete il vostro prompt di livello 3 su Federigo, e prendete nota della risposta nel registro.</div>
 
-  <h3>🎙️ Ascolta il testo</h3>
-  <p>Premi il pulsante per sentire una frase letta ad alta voce, in italiano o in inglese. Serve per allenare l'orecchio e per capire i passaggi difficili.</p>
-  <button class="listen" data-speak="Il giovane Federigo degli Alberighi era bravo nelle armi e ammirato da tutti per la sua cortesia. Si era innamorato di una dama, monna Giovanna." data-lang="it-IT">🔊 Federigo, in italiano</button>
-  <button class="listen" data-speak="In Armorica, that called is Bretagne, there was a knight that loved and did his peyne to serve a lady in his beste wyse." data-lang="en-GB">🔊 Chaucer, in inglese</button>
-  <p id="speechWarn" style="display:none;font-size:14px;color:var(--rose)">Il tuo browser non supporta la lettura ad alta voce: prova con Chrome o Safari.</p>
 </section>
 
 <!-- ===== MISSIONE 3 ===== -->
@@ -326,7 +325,6 @@
       <p>«Fratelli miei», disse «so benissimo in quali condizioni è ridotto Federigo degli Alberighi, ma preferisco un uomo che abbia bisogno di una ricchezza a una ricchezza che abbia bisogno di un uomo».</p>
       <p>I fratelli, vinti da un tale atteggiamento, finirono per cedere e diedero in sposa a Federigo la loro sorella, con tutto il suo patrimonio. Divenuto saggio amministratore della sua nuova ricchezza, Federigo visse in letizia con Giovanna fino alla fine dei suoi anni, benedicendo il giorno in cui aveva tirato il collo al suo bel falcone.</p>
     </div>
-    <button class="listen" data-speak="Il giovane Federigo degli Alberighi, di nobilissima famiglia fiorentina, bravo nelle armi e ammirato da tutti per la sua cortesia, si era invaghito di una gentile dama." data-lang="it-IT">🔊 Ascolta l'inizio</button>
     <p style="font-size:13px;color:var(--muted)">Testo originale di Giovanni Boccaccio, <i>Decameron</i>, Giornata V, novella 9 (pubblico dominio).</p>
   </div>
 
@@ -370,7 +368,6 @@
     <p class="mod">Dovete mantenere la vostra parola, per la mia fede. La lealtà è la cosa più alta che un uomo possa custodire.</p>
     <p class="verse">"Lordinges, this question wolde I aske now, / Which was the moste free, as thinketh yow?"</p>
     <p class="mod">Signori, vorrei farvi una domanda: chi di loro, secondo voi, è stato il più libero, o il più generoso?</p>
-    <button class="listen" data-speak="In Armorik, that called is Bretagne, there was a knyght, that loved and did his peyne to serve a lady in his beste wyse." data-lang="en-GB">🔊 Ascolta il primo verso</button>
   </div>
 
   <div class="panel" id="c-mod">
@@ -428,22 +425,6 @@
     });
   });
 
-  // Audio (lettura ad alta voce del browser)
-  var canSpeak = 'speechSynthesis' in window;
-  if (!canSpeak) { var w = document.getElementById('speechWarn'); if (w) w.style.display = 'block'; }
-  document.querySelectorAll('.listen').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      if (!canSpeak) return;
-      if (btn.classList.contains('stop')) { speechSynthesis.cancel(); btn.classList.remove('stop'); return; }
-      speechSynthesis.cancel();
-      document.querySelectorAll('.listen.stop').forEach(function(x){ x.classList.remove('stop'); });
-      var u = new SpeechSynthesisUtterance(btn.dataset.speak);
-      u.lang = btn.dataset.lang; u.rate = 0.92;
-      btn.classList.add('stop');
-      u.onend = function(){ btn.classList.remove('stop'); };
-      speechSynthesis.speak(u);
-    });
-  });
 
   // Quiz
   document.querySelectorAll('.q[data-ans]').forEach(function(q){
