@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novellieri a confronto – la missione della classe</title>
+<style>
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--teal:#2A9D8F;--sun:#F4A261;--rose:#E76F51;--leaf:#6A994E;--ink:#1f2933;--muted:#5b6670;--soft:#f3f7fb;--line:#dbe4ee;--gold:#f7c948}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f6f8fb;line-height:1.7}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--blue) 55%,var(--teal));color:#fff;padding:64px 24px 56px;text-align:center}
+  .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08);animation:float 9s ease-in-out infinite}
+  .hero:before{width:260px;height:260px;left:-60px;top:-80px}
+  .hero:after{width:200px;height:200px;right:-50px;bottom:-60px;animation-delay:2s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+  .hero .big{font-size:58px;animation:bob 2.4s ease-in-out infinite;display:inline-block}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+  .hero h1{font-size:36px;margin:12px 0 8px;line-height:1.2;position:relative}
+  .hero p{max-width:640px;margin:0 auto;opacity:.95;font-size:18px;position:relative}
+  .cta{display:inline-block;margin-top:18px;background:var(--gold);color:#3d2a12;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;position:relative}
+  .cta:hover{filter:brightness(1.05)}
+  nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px}
+  nav a{color:var(--navy);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;font-weight:700}
+  nav a:hover{background:var(--soft)}
+  .progress{height:8px;background:#e5ecf3;position:sticky;top:50px;z-index:4}
+  .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .4s}
+  main{max-width:960px;margin:0 auto;padding:12px 20px 40px}
+  section{background:#fff;border-radius:18px;padding:30px 32px;margin:24px 0;box-shadow:0 2px 12px rgba(16,42,67,.07)}
+  h2{color:var(--navy);font-size:26px;margin:0 0 6px}
+  h3{color:var(--blue);font-size:19px;margin:26px 0 10px}
+  h4{color:var(--navy);margin:14px 0 4px;font-size:16px}
+  .lead{color:var(--muted);font-size:17px;margin:0 0 18px}
+  p{margin:0 0 12px}
+  .mission{display:flex;gap:16px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:18px 20px;margin:14px 0;border:2px solid transparent}
+  .mission.done{border-color:var(--leaf);background:#f1f8ec}
+  .mission .num{flex:0 0 52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+  .mission.done .num{background:var(--leaf)}
+  .mission h4{margin:0 0 4px;font-size:18px}
+  .mission .when{font-size:13px;color:var(--muted)}
+  .badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--gold);color:#3d2a12;margin-left:6px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .tabs button{border:2px solid var(--blue);background:#fff;color:var(--blue);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px;font-weight:700}
+  .tabs button.on{background:var(--blue);color:#fff}
+  .panel{display:none}
+  .panel.on{display:block}
+  .orig{font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.85;background:#fcfbf7;border:1px solid #efe9d8;border-radius:14px;padding:22px 26px;margin:12px 0}
+  .orig p{text-align:justify;margin:0 0 12px}
+  .verse{font-family:Georgia,'Times New Roman',serif;font-style:italic;border-left:4px solid var(--blue);padding:4px 0 4px 14px;margin:8px 0 2px}
+  .mod{margin:0 0 14px;padding-left:18px;color:var(--ink)}
+  .listen{display:inline-flex;align-items:center;gap:6px;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:6px 6px 10px 0}
+  .listen:hover{filter:brightness(1.08)}
+  .listen.stop{background:var(--rose)}
+  .a2{background:#f2fbf6;border:2px dashed #7bbf9a;border-radius:16px;padding:20px 22px;margin:14px 0}
+  .a2 p{font-size:16px}
+  .gloss{font-size:13px;color:var(--muted);background:#fff;border-radius:8px;padding:8px 12px;border:1px solid var(--line)}
+  /* storyboard */
+  .stage{position:relative;height:300px;border-radius:18px;overflow:hidden;margin:16px 0;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+  .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;transition:opacity .8s;background:var(--c)}
+  .scene.on{opacity:1}
+  .scene .em{font-size:72px;animation:bob 2.6s ease-in-out infinite}
+  .scene h4{color:#fff;font-size:22px;margin:8px 0 6px}
+  .scene p{margin:0;font-size:16px;max-width:560px}
+  .ctrls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .ctrls button{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;font:inherit;font-weight:700}
+  .dots{display:flex;gap:6px;margin-left:auto}
+  .dots i{width:10px;height:10px;border-radius:50%;background:#cfd9e3;display:block}
+  .dots i.on{background:var(--teal)}
+  /* timeline */
+  .tl{position:relative;padding:20px 0 6px}
+  .tl .bar{height:6px;background:linear-gradient(90deg,var(--sun),var(--rose),var(--teal));border-radius:6px}
+  .tl .ev{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:12px;width:120px}
+  .tl .ev b{display:block;color:var(--navy);font-size:14px}
+  .tl .ev .dot{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--blue);margin:20px auto 6px}
+  .tl .ev.hot .dot{border-color:var(--rose);background:var(--rose)}
+  /* quiz */
+  .q{background:var(--soft);border-radius:14px;padding:16px 18px;margin:12px 0}
+  .q .opts button{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0;cursor:pointer;font:inherit;font-size:15px}
+  .q .opts button:hover{border-color:var(--blue)}
+  .q .opts button.ok{border-color:var(--leaf);background:#eef8e8}
+  .q .opts button.no{border-color:var(--rose);background:#fdf0ed}
+  .fb{font-size:14px;margin-top:6px;min-height:20px;font-weight:700}
+  .fb.ok{color:var(--leaf)} .fb.no{color:var(--rose)}
+  /* prompt cards */
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:14px 0}
+  .lv{border-radius:16px;padding:18px;color:#fff;min-height:150px}
+  .lv.l1{background:linear-gradient(135deg,#8ab4d8,#2E75B6)} .lv.l2{background:linear-gradient(135deg,#5fc2b5,#2A9D8F)} .lv.l3{background:linear-gradient(135deg,#f4a261,#e76f51)}
+  .lv h4{color:#fff;font-size:18px;margin:0 0 6px}
+  .lv p{margin:0;font-size:15px}
+  .call{background:#fff7ec;border-left:6px solid var(--sun);border-radius:12px;padding:14px 18px;font-size:16px;font-weight:700;color:#3d2a12;margin:14px 0}
+  .shout{font-size:22px;font-weight:700;color:var(--navy);text-align:center;margin:18px 0;letter-spacing:.01em}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--navy)}
+  .checks label{display:block;margin:10px 0;font-size:16px;cursor:pointer}
+  .checks input{transform:scale(1.2);margin-right:8px}
+  .fin{text-align:center;padding:26px;border-radius:18px;background:linear-gradient(135deg,#fff7ec,#eef8e8);margin-top:10px}
+  .fin .trophy{font-size:64px;display:inline-block;animation:bob 2s ease-in-out infinite}
+  footer{text-align:center;color:#8a949e;font-size:13px;padding:22px}
+  @media(max-width:700px){.hero h1{font-size:27px}section{padding:22px 18px}.orig{padding:16px}.tl .ev{width:90px;font-size:11px}}
+  @media print{nav,.progress,.ctrls,.listen,.cta{display:none}.panel{display:block!important}section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="big">📜🌊🤖</div>
+  <h1>Novellieri a confronto:<br>la vostra missione</h1>
+  <p>Due autori, due viaggi, sette secoli di storie. E un compagno nuovo, l'Intelligenza Artificiale: sarete voi a decidere quando fidarvi di lui.</p>
+  <a class="cta" href="#missione-1">Iniziamo la missione →</a>
+</header>
+
+<nav>
+  <a href="#missione-1">1 · Cornici</a>
+  <a href="#missione-2">2 · Con l'IA</a>
+  <a href="#missione-3">3 · Verifica</a>
+  <a href="#missione-4">4 · Il confronto</a>
+  <a href="#missione-5">5 · Il debate</a>
+  <a href="#testi">Testi</a>
+  <a href="progetto.html">Per i docenti</a>
+</nav>
+<div class="progress"><span id="bar"></span></div>
+
+<main>
+
+<!-- ===== STORYBOARD ===== -->
+<section>
+  <h2>🎬 Il trailer della missione</h2>
+  <p class="lead">Premi play e scopri in un minuto che cosa vi aspetta.</p>
+  <div class="stage" id="stage">
+    <div class="scene on" style="--c:linear-gradient(135deg,#1B3A5C,#2E75B6)"><div class="em">🦠</div><h4>Firenze, 1348</h4><p>La peste costringe dieci giovani a fuggire in campagna. Per passare il tempo, raccontano storie.</p></div>
+    <div class="scene" style="--c:linear-gradient(135deg,#2A9D8F,#1B3A5C)"><div class="em">🦅</div><h4>Federigo e il suo falcone</h4><p>Un cavaliere povero, una dama, un gesto che non si dimentica mai.</p></div>
+    <div class="scene" style="--c:linear-gradient(135deg,#F4A261,#E76F51)"><div class="em">🛤️</div><h4>Canterbury, la strada dei pellegrini</h4><p>Trenta viaggiatori raccontano storie lungo il cammino. Chaucer ci mette un enigma: chi è il più libero?</p></div>
+    <div class="scene" style="--c:linear-gradient(135deg,#6A994E,#2E75B6)"><div class="em">🤖</div><h4>E ora tocca a voi</h4><p>Con l'IA come tutor: chiedete, verificate, decidete. Pronti?</p></div>
+  </div>
+  <div class="ctrls">
+    <button id="playBtn">▶ Play</button>
+    <button id="nextBtn">Avanti ›</button>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- ===== MISSIONE 1 ===== -->
+<section id="missione-1">
+  <div class="mission">
+    <div class="num">1</div>
+    <div>
+      <h4>Due cornici, due viaggi <span class="badge">+20 punti</span></h4>
+      <div class="when">Sessione 1 · 2 ore</div>
+      <p>Il <i>Decameron</i> racconta dieci giovani chiusi in una villa per sfuggire alla peste. I <i>Canterbury Tales</i> raccontano trenta pellegrini in cammino verso Canterbury. Due modi di raccontare, a confronto.</p>
+    </div>
+  </div>
+
+  <h3>🗺️ Il viaggio nel tempo</h3>
+  <div class="tl">
+    <div class="bar"></div>
+    <div class="ev" style="left:8%"><div class="dot"></div><b>c. 1313</b>Nasce Boccaccio a Certaldo</div>
+    <div class="ev hot" style="left:37%"><div class="dot"></div><b>1348</b>La peste a Firenze</div>
+    <div class="ev" style="left:52%"><div class="dot"></div><b>c. 1350–53</b>Scrive il <i>Decameron</i></div>
+    <div class="ev" style="left:66%"><div class="dot"></div><b>c. 1343</b>Nasce Chaucer, a Londra</div>
+    <div class="ev hot" style="left:92%"><div class="dot"></div><b>1387–1400</b>I <i>Canterbury Tales</i></div>
+  </div>
+  <p style="font-size:14px;color:var(--muted)">Le date sono approssimate: sono quelle che servono per capire il contesto.</p>
+
+  <h3>🧩 Mini-quiz: fai il punto</h3>
+  <div class="q" data-ans="1">
+    <p><b>Perché i dieci giovani del Decameron si trovano in campagna?</b></p>
+    <div class="opts">
+      <button>Per una gita di piacere</button>
+      <button>Per sfuggire alla peste</button>
+      <button>Per andare in pellegrinaggio</button>
+    </div>
+    <div class="fb"></div>
+  </div>
+  <div class="q" data-ans="2">
+    <p><b>Dove vanno i pellegrini dei Canterbury Tales?</b></p>
+    <div class="opts">
+      <button>A Roma</button>
+      <button>A Parigi</button>
+      <button>A Canterbury</button>
+    </div>
+    <div class="fb"></div>
+  </div>
+</section>
+
+<!-- ===== MISSIONE 2 ===== -->
+<section id="missione-2">
+  <div class="mission">
+    <div class="num">2</div>
+    <div>
+      <h4>Interagire con l'IA: sei un regista <span class="badge">+30 punti</span></h4>
+      <div class="when">Sessione 2 · 2 ore</div>
+      <p>L'IA è un tutor. Non risponde per voi: risponde a chi sa fare le domande giuste. Migliorate il prompt, un livello alla volta.</p>
+    </div>
+  </div>
+
+  <div class="levels">
+    <div class="lv l1"><h4>🥉 Livello 1</h4><p>"Riassumi la novella di Federigo."<br><br>Semplice, ma l'IA indovina il resto.</p></div>
+    <div class="lv l2"><h4>🥈 Livello 2</h4><p>"Riassumila per studenti di 17 anni, in 120 parole."<br><br>Ora sa per chi scrive.</p></div>
+    <div class="lv l3"><h4>🥇 Livello 3</h4><p>"Agisci come critico letterario. Individua tre temi e citali dal testo."<br><br>Ora le chiedi un ruolo e delle prove.</p></div>
+  </div>
+
+  <div class="call">Sfida: scrivete il vostro prompt di livello 3 su Federigo, e prendete nota della risposta nel registro.</div>
+
+  <h3>🎙️ Ascolta il testo</h3>
+  <p>Premi il pulsante per sentire una frase letta ad alta voce, in italiano o in inglese. Serve per allenare l'orecchio e per capire i passaggi difficili.</p>
+  <button class="listen" data-speak="Il giovane Federigo degli Alberighi era bravo nelle armi e ammirato da tutti per la sua cortesia. Si era innamorato di una dama, monna Giovanna." data-lang="it-IT">🔊 Federigo, in italiano</button>
+  <button class="listen" data-speak="In Armorica, that called is Bretagne, there was a knight that loved and did his peyne to serve a lady in his beste wyse." data-lang="en-GB">🔊 Chaucer, in inglese</button>
+  <p id="speechWarn" style="display:none;font-size:14px;color:var(--rose)">Il tuo browser non supporta la lettura ad alta voce: prova con Chrome o Safari.</p>
+</section>
+
+<!-- ===== MISSIONE 3 ===== -->
+<section id="missione-3">
+  <div class="mission">
+    <div class="num">3</div>
+    <div>
+      <h4>Verifica: l'IA sbaglia, tu controlli <span class="badge">+40 punti</span></h4>
+      <div class="when">Sessione 3 · 1 ora</div>
+      <p>Un buon investigatore non crede a una risposta solo perché è ben scritta. Cerca la prova sul testo.</p>
+    </div>
+  </div>
+
+  <div class="q" data-ans="1">
+    <p><b>L'IA ti cita una frase di Federigo che non esiste nel testo. Che cosa fai?</b></p>
+    <div class="opts">
+      <button>La copio nel lavoro, tanto è scritta bene</button>
+      <button>La cerco sul testo originale e, se non c'è, la segno come errore</button>
+      <button>Cambio la frase per farla sembrare più vera</button>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="q" data-ans="2">
+    <p><b>Quale domanda ti aiuta a riconoscere un bias?</b></p>
+    <div class="opts">
+      <button>Quante parole ha la risposta?</button>
+      <button>Di che colore è lo sfondo della pagina?</button>
+      <button>Come vengono descritte le donne rispetto agli uomini nella risposta?</button>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <h3>✅ La checklist del detective</h3>
+  <div class="checks">
+    <label><input type="checkbox"> Ho controllato ogni citazione sul testo originale.</label>
+    <label><input type="checkbox"> Ho verificato date, nomi e personaggi.</label>
+    <label><input type="checkbox"> Ho trovato almeno un errore dell'IA.</label>
+    <label><input type="checkbox"> Ho notato uno stereotipo, se c'era.</label>
+    <label><input type="checkbox"> Ho citato correttamente autore, opera e fonte.</label>
+  </div>
+</section>
+
+<!-- ===== MISSIONE 4 ===== -->
+<section id="missione-4">
+  <div class="mission">
+    <div class="num">4</div>
+    <div>
+      <h4>Il confronto da presentare <span class="badge">+50 punti</span></h4>
+      <div class="when">Sessione 4 · 2 ore</div>
+      <p>Costruite un confronto tra Federigo e Arveragus: chi è più generoso? Solo fonti verificate.</p>
+    </div>
+  </div>
+  <table>
+    <tr><th>Tema</th><th>Boccaccio · Federigo</th><th>Chaucer · Arveragus e Dorigen</th></tr>
+    <tr><td>Chi è il protagonista?</td><td></td><td></td></tr>
+    <tr><td>Che cosa mette alla prova la nobiltà d'animo?</td><td></td><td></td></tr>
+    <tr><td>Il ruolo della figura femminile</td><td></td><td></td></tr>
+    <tr><td>Come finisce la storia?</td><td></td><td></td></tr>
+  </table>
+</section>
+
+<!-- ===== MISSIONE 5 ===== -->
+<section id="missione-5">
+  <div class="mission">
+    <div class="num">5</div>
+    <div>
+      <h4>Il debate a classi aperte <span class="badge">+60 punti</span></h4>
+      <div class="when">Sessione 5 · 1 ora</div>
+      <p>Una terza classe vi ascolta e vi giudica. Ogni gruppo difende una posizione.</p>
+    </div>
+  </div>
+  <div class="shout">"L'IA può insegnare la letteratura?"</div>
+  <div class="grid">
+    <div class="q"><b>🗣️ Chi presenta</b><p style="margin:6px 0 0;font-size:14px">Espone la tesi del gruppo in due minuti.</p></div>
+    <div class="q"><b>🙋 Chi risponde</b><p style="margin:6px 0 0;font-size:14px">Risponde alle domande della platea citando il testo.</p></div>
+    <div class="q"><b>📝 Chi raccoglie</b><p style="margin:6px 0 0;font-size:14px">Annota gli argomenti migliori della giuria.</p></div>
+  </div>
+</section>
+
+<!-- ===== TESTI ===== -->
+<section id="testi">
+  <h2>📚 I testi della missione</h2>
+  <p class="lead">Testo originale, versione moderna e versione semplificata per chi legge l'italiano o l'inglese come seconda lingua.</p>
+
+  <h3>Boccaccio · Federigo degli Alberighi</h3>
+  <div class="tabs" data-group="b">
+    <button class="on" data-p="b-orig">Originale</button>
+    <button data-p="b-mod">Italiano moderno</button>
+    <button data-p="b-a2">Italiano semplice (A2)</button>
+  </div>
+
+  <div class="panel on" id="b-orig">
+    <div class="orig">
+      <p>Il giovane Federigo degli Alberighi, di nobilissima famiglia fiorentina, bravo nelle armi e ammirato da tutti per la sua cortesia, si era invaghito di una gentile dama ritenuta una delle più belle e leggiadre della città. Per farsi apprezzare da lei, partecipava a tornei e ad altri esercizi cavallereschi, organizzava feste e si vestiva riccamente, spendendo senza ritegno. La signora, di nome Giovanna, onesta quanto era bella, pareva non accorgersi di quel che faceva il giovane per mettersi in vista e acquistar merito ai suoi occhi.</p>
+      <p>Federigo, non avendo altra maniera per trovar rimedio alla sua passione, finì col dilapidare il suo patrimonio, pur senza trovarsi ad aver fatto alcun progresso nella considerazione della dama.</p>
+      <p>Non gli era rimasto, nella rovina in cui era caduto, che un suo poderetto del quale si ridusse a vivere poveramente, portandosi dietro soltanto un falcone, che aveva carissimo e che tutti gl'invidiavano, perché era il migliore del mondo.</p>
+      <p>In quel luogo solitario, passava tristemente le sue giornate, avendo per unico svago e anche per unica risorsa il bel falcone col quale passava le giornate cacciando.</p>
+      <p>Ora avvenne che mentre Federigo campava così stantemente la sua vita, il marito della signora si ammalò e in breve morì. Rimasta vedova, la donna si dedicò interamente al suo unico figliolo, che era già grandicello, ma assai gracile e di cattiva salute. Venuta l'estate, per rimetterlo in forze, lo portò in campagna, all'aria buona, in un podere di sua proprietà che era vicino a quello di Federigo.</p>
+      <p>Il giovanetto, girando per i dintorni, conobbe Federigo e, incuriosito dalla caccia, cominciò ad andargli appresso e a frequentare la sua casa, fin che gli divenne amico. Più d'ogni altra cosa, lo attraeva la caccia col falcone, che seguiva spasimando per il bel rapace, quando, scattato dal pugno di Federigo, ghermiva le prede a volo e le riportava, deponendole ai piedi del padrone.</p>
+      <p>Avrebbe voluto che quel magnifico falcone divenisse suo, ma non osava domandarlo a Federigo, perché sapeva quanto costui lo avesse caro. Invece di aver giovamento della vita all'aria aperta, il ragazzo ne ebbe danno, perché quel poco di strapazzo della caccia lo indebolì e lo fece ricadere ammalato. Sua madre, la quale non aveva altro bene che lui, gli stava intorno tutto il giorno a curarlo e continuamente gli domandava se c'era qualcosa che potesse fargli piacere.</p>
+      <p>Il ragazzo un giorno disse: «Madre mia, se mi faceste avere il falcone di Federigo, sento che guarirei».</p>
+      <p>La donna rimase perplessa. Sapeva quanto Federigo l'avesse amata senza ottenere da lei un solo sguardo, e si diceva: «Come posso domandargli quel falcone, che a quanto si dice è il migliore che mai volasse, e oltre a ciò è quello che lo mantiene in vita?».</p>
+      <p>Era certa che se glielo avesse chiesto l'avrebbe avuto, tanto era nota la gentilezza di Federigo e tanto poteva contare sulla sua devozione, ma non si decideva a togliergli quell'unica ricchezza. L'amor del figlio finì tuttavia col deciderla.</p>
+      <p>«Cercherò di accontentarti» disse al figlio.</p>
+      <p>Il malato fu così contento di quella promessa, che parve subito migliorato.</p>
+      <p>La mattina seguente, presa con sé un'altra donna, con l'aria di chi voglia fare una passeggiata, Giovanna passò dalla casetta di Federigo e lo fece chiamare. Mentre, stupito, il giovane accorreva dall'orto dove stava intento a piccoli lavori, Giovanna gli si fece incontro lietamente e gli disse: «Salute Federigo. Vengo a farvi questa visita per ricambiarvi, un po' tardi, la gentilezza che mi avete dimostrato amandomi per tanto tempo senza speranza. Starò, se lo consentite, a pranzo con voi, alla buona, insieme a questa mia compagna».</p>
+      <p>«Signora», rispose Federigo «da voi ho avuto soltanto del bene, perché l'amore che vi ho portato mi ha fatto grande onore. Vedervi ora qui così amabilmente, mi è più caro di quanto non mi sarebbe il riavere quanto ho speso amandovi, ma purtroppo questa povera casa non è degna di voi. Permettete almeno che vada a far mettere un po' d'ordine e a comandare che si disponga la tavola. Sedetevi intanto con la vostra amica in giardino, dove la moglie del mio contadino vi terrà compagnia».</p>
+      <p>Così detto entrò in casa, andò nella cucina e si rese conto che non vi era nulla da portare in tavola, altro che rape e qualche insalata. Avrebbe potuto mandare a comprare qualcosa al paese vicino, ma si accorse di non avere neppure un soldo in tasca. Guardandosi intorno in cerca di qualche ispirazione, gli caddero gli occhi sul suo falcone, che se ne stava appollaiato sopra una stanga. Senza un istante d'esitazione lo prese e, trovandolo grasso e di buon peso, pensò di poterlo cucinare. Gli tirò il collo, lo fece spennare e ordinò alla donna di cuocerlo allo spiedo. Apparecchiò intanto la tavola con una bella tovaglia che aveva salvato dai creditori e, passata una mezz'ora, andò in giardino e con un gesto da gran signore invitò le due donne alla mensa.</p>
+      <p>Fu subito portato in tavola il falcone che, ben cotto com'era e privato della testa e delle zampe, pareva un fagiano. Federigo spezzettò l'animale e servì le donne delle parti migliori, poi se stesso.</p>
+      <p>Mangiato che ebbero, Giovanna diede inizio a una piacevole conversazione, nel corso della quale, quando le parve venuto il momento giusto, disse a Federigo: «Ora vi debbo dire la vera ragione per la quale vi ho fatto questa visita. Forse, ricordando la mia riservatezza, che voi avrete giudicato durezza d'animo e crudeltà, troverete strano il passo che ora sto per compiere. Chi non ha figlioli non può capire cosa si arriva a fare per le proprie creature. Ma forse voi, che siete uomo di grandi sentimenti, potrete comprendere il mio stato d'animo. È per lui, per mio figlio, che sono qui a chiedervi un dono che vi sarà difficile fare, perché si tratta dell'unica consolazione che voi abbiate nella solitudine in cui vivete. Si tratta del vostro falcone. Mio figlio, che è ammalato, si è tanto invaghito del vostro falcone, che se non glielo porto si aggraverà e potrà anche morire. Perciò vi prego, per l'amore che mi portate, che mi facciate questo dono con la generosità che avete sempre mostrato. Mio figlio riavrà la sua salute ed io vi sarò per sempre obbligata».</p>
+      <p>Federigo, che aveva i sudori freddi pensando al falcone che avevano appena mangiato, incominciò a piangere in silenzio. Giovanna, convinta che quel pianto fosse dovuto al dispiacere che il giovane provava nel separarsi dal suo falcone, era quasi pentita del suo ardire e stava per rinunciare al dono.</p>
+      <p>Federigo allora, trattenendo a fatica le lacrime, disse: «Signora, da quando Dio volle che io vi amassi, in molte cose ho avuto contraria la fortuna. Ma erano cose da nulla rispetto a ciò che oggi mi accade. Quand'ero ricco non vi degnaste mai di entrare nella mia casa, ma ecco che ora siete venuta in questo mio povero luogo a chiedermi un piccolo dono che non vi posso fare. Io, che per voi ho dato tutto quanto avevo! Sappiate che appena siete arrivata qui e mi avete chiesto di desinare, per riguardo al vostro valore ho deciso di mettervi cotto sul tagliere la cosa che più mi era cara e preziosa: il falcone. Vedendo ora che lo volevate vivo, il dispiacere di non potervi accontentare è così forte che non mi darà più pace».</p>
+      <p>Poi andò in cucina, prese le penne, le zampe e il bello del falcone e li mise davanti a Giovanna; questa lo rimproverò d'aver sacrificato un simile animale per darle da mangiare, ma non poté tuttavia far a meno di ammirare la sua grandezza d'animo.</p>
+      <p>Triste e sconsolata, se ne partì e tornò dal suo figliolo, il quale per il suo disappunto di non aver avuto il falcone e per la gravità del male che lo aveva colpito, si aggravò e dopo alcuni giorni morì.</p>
+      <p>Giovanna, dopo lunga sofferenza, trovandosi sola, ricchissima e ancor giovane, venne consigliata dai suoi fratelli a rimaritarsi. Per alcun tempo non volle sentirne parlare, parendole finita la vita sua. Ma davanti alle insistenze di tutto il parentado e dovendosi in qualche modo risolvere, avendo sempre presente la grandezza d'animo dimostratale da Federigo, disse che solo lui avrebbe sposato. I fratelli, sapendolo povero, non furono d'accordo e le suggerirono parecchie altre persone facoltose. Ma Giovanna fu irremovibile.</p>
+      <p>«Fratelli miei», disse «so benissimo in quali condizioni è ridotto Federigo degli Alberighi, ma preferisco un uomo che abbia bisogno di una ricchezza a una ricchezza che abbia bisogno di un uomo».</p>
+      <p>I fratelli, vinti da un tale atteggiamento, finirono per cedere e diedero in sposa a Federigo la loro sorella, con tutto il suo patrimonio. Divenuto saggio amministratore della sua nuova ricchezza, Federigo visse in letizia con Giovanna fino alla fine dei suoi anni, benedicendo il giorno in cui aveva tirato il collo al suo bel falcone.</p>
+    </div>
+    <button class="listen" data-speak="Il giovane Federigo degli Alberighi, di nobilissima famiglia fiorentina, bravo nelle armi e ammirato da tutti per la sua cortesia, si era invaghito di una gentile dama." data-lang="it-IT">🔊 Ascolta l'inizio</button>
+    <p style="font-size:13px;color:var(--muted)">Testo originale di Giovanni Boccaccio, <i>Decameron</i>, Giornata V, novella 9 (pubblico dominio).</p>
+  </div>
+
+  <div class="panel" id="b-mod">
+    <p class="mod">Federigo degli Alberighi era un giovane nobile di Firenze, bravo nelle armi e molto gentile. Si era innamorato di una dama bellissima e onesta, monna Giovanna, e per farsi notare spese tutto il suo patrimonio in feste e tornei. Lei però non lo ricambiò.</p>
+    <p class="mod">Rimasto povero, Federigo si ritirò in una piccola casa di campagna con un solo bene: un falcone, il più bello del mondo, che usava per la caccia.</p>
+    <p class="mod">Monna Giovanna, rimasta vedova, si trasferì in campagna con il figlio, malato. Il ragazzo diventò amico di Federigo e ammirò il suo falcone. Un giorno disse alla madre: «Se avessi quel falcone, guarirei».</p>
+    <p class="mod">La donna andò a trovare Federigo per chiedergli il falcone. Lui, non avendo altro da offrirle, uccise il falcone per preparare un pranzo degno di lei. Quando lei scoprì il sacrificio, rimase commossa dalla sua generosità.</p>
+    <p class="mod">Il figlio, però, morì. Dopo un lungo dolore, Giovanna, ricca e ancora giovane, decise di sposarsi solo con Federigo: preferiva un uomo povero ma nobile d'animo a un ricco senza virtù. I fratelli accettarono. Federigo diventò ricco di beni e di affetti, e visse felice con lei.</p>
+  </div>
+
+  <div class="panel" id="b-a2">
+    <div class="a2">
+      <p><b>1.</b> Federigo è un giovane nobile di Firenze. Ama una donna bella: monna Giovanna. Lei non lo ama. Federigo spende tutti i suoi soldi per lei.</p>
+      <p><b>2.</b> Federigo è povero. Ha solo un falcone: un uccello bellissimo per la caccia.</p>
+      <p><b>3.</b> Il figlio di Giovanna è malato. Vuole il falcone di Federigo. Giovanna va a casa di Federigo per chiederlo.</p>
+      <p><b>4.</b> Federigo non ha niente da mangiare per lei. Uccide il suo falcone e lo cucina. Giovanna è molto colpita dalla sua generosità.</p>
+      <p><b>5.</b> Il figlio muore. Giovanna sposa Federigo. Lei dice: «Preferisco un uomo che ha bisogno di ricchezza a una ricchezza che ha bisogno di un uomo».</p>
+      <p class="gloss"><b>Parole:</b> falcone = uccello da caccia · generosità = disponibilità a dare · vedova = donna il cui marito è morto · facoltoso = ricco.</p>
+    </div>
+  </div>
+
+  <h3>Chaucer · The Franklin's Tale</h3>
+  <div class="tabs" data-group="c">
+    <button class="on" data-p="c-me">Passi in Middle English</button>
+    <button data-p="c-mod">Inglese moderno</button>
+    <button data-p="c-a2">Inglese semplice (A2)</button>
+    <button data-p="c-sint">Parti omesse</button>
+  </div>
+
+  <div class="panel on" id="c-me">
+    <p class="verse">"In faith, Squier, thou hast thee wel acquit, / And gentilly; I preise wel thy wit."</p>
+    <p class="mod">Ben fatto, scudiero: hai fatto bene il tuo compito e con nobiltà, e lodo la tua intelligenza.</p>
+    <p class="verse">"In Armorik, that called is Bretagne, / ther was a knyght, that loved and did his peyne / to serve a lady in his beste wyse."</p>
+    <p class="mod">In Armorica, oggi chiamata Bretagna, viveva un cavaliere che amava una dama e si sforzava di servirla al meglio.</p>
+    <p class="verse">"Sir, I wol be youre humble trewe wyf, / have heer my trouthe, til that myn herte breste."</p>
+    <p class="mod">Signore, sarò la vostra umile e fedele moglie. Ecco la mia promessa, finché il cuore mi si spezzerà.</p>
+    <p class="verse">"Looke, what day that endelong Bretagne / Ye remove al the rokkes, stoon by stoon … / Then wol I love yow best of any man."</p>
+    <p class="mod">Guardate: il giorno in cui farete sparire tutte le rocce lungo la costa della Bretagna, pietra per pietra … allora vi amerò più di ogni altro uomo.</p>
+    <p class="verse">"Ye shal youre trouthe holde, by my fay." / "Trouthe is the hyeste thyng that man may kepe."</p>
+    <p class="mod">Dovete mantenere la vostra parola, per la mia fede. La lealtà è la cosa più alta che un uomo possa custodire.</p>
+    <p class="verse">"Lordinges, this question wolde I aske now, / Which was the moste free, as thinketh yow?"</p>
+    <p class="mod">Signori, vorrei farvi una domanda: chi di loro, secondo voi, è stato il più libero, o il più generoso?</p>
+    <button class="listen" data-speak="In Armorik, that called is Bretagne, there was a knyght, that loved and did his peyne to serve a lady in his beste wyse." data-lang="en-GB">🔊 Ascolta il primo verso</button>
+  </div>
+
+  <div class="panel" id="c-mod">
+    <p class="mod">In Brittany, a knight loved a lady, and he tried his best to serve her. He promised her, as a true knight, that he would never use force against her will. She promised to be his humble and faithful wife.</p>
+    <p class="mod">Later, Arveragus goes overseas for two years. Dorigen, his wife, misses him and looks at the sea. She sees the black rocks along the coast and fears for his safety.</p>
+    <p class="mod">Aurelius, a young squire, loves Dorigen. As a joke, she tells him: "When you have removed all the rocks along this coast, then I will love you." He asks a magician for help. The magician makes the rocks disappear with an illusion. Aurelius pays him a thousand pounds.</p>
+    <p class="mod">Arveragus comes home and tells his wife: "You must keep your promise." Aurelius, moved by her loyalty and by the nobility of her husband, releases her from the debt. The Franklin then asks which of the three was the most generous.</p>
+  </div>
+
+  <div class="panel" id="c-a2">
+    <div class="a2">
+      <p><b>1. The knight and the lady.</b> In Brittany, a knight loves a beautiful lady. He is very kind. They marry. He promises not to control her.</p>
+      <p><b>2. The husband leaves.</b> Arveragus goes to England for two years. Dorigen is very sad. She looks at the sea and sees black rocks.</p>
+      <p><b>3. The squire.</b> Aurelius loves Dorigen. She makes a joke: "If you remove all the rocks, I will love you." Aurelius asks a magician. The magician uses a trick.</p>
+      <p><b>4. The promise.</b> Dorigen must keep her promise. Aurelius feels pity and frees her from the promise.</p>
+      <p><b>5. The question.</b> "Who was the most generous?" Think about it, and discuss with your group.</p>
+      <p class="gloss"><b>Words:</b> squire = young man who wants to be a knight · rock = big stone · magician = person who does tricks · loyal = faithful · generous = kind, giving.</p>
+    </div>
+  </div>
+
+  <div class="panel" id="c-sint">
+    <ul>
+      <li><b>Arveragus parte.</b> Il cavaliere va in Inghilterra per due anni. Dorigen piange la sua assenza.</li>
+      <li><b>Il mago di Orléans.</b> Aurelio trova un chierico esperto di scienze occulte, che con un'illusione fa sparire le rocce per alcuni giorni.</li>
+      <li><b>Gli esempi di donne.</b> Dorigen ricorda donne antiche che preferirono la morte al disonore.</li>
+      <li><b>La liberazione.</b> Aurelio, commosso dalla fedeltà di lei e dalla nobiltà del marito, la libera dalla promessa.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== FINALE ===== -->
+<section>
+  <div class="fin">
+    <div class="trophy">🏆</div>
+    <h2>Missione completata?</h2>
+    <p>Avete letto due grandi storie, usato un compagno nuovo come l'IA e, soprattutto, imparato a non fidarvi ciecamente di nessuno. Anche di una macchina.</p>
+    <p><b>Ultima domanda, da portare in classe:</b> chi di voi, oggi, avrebbe scelto di essere come Federigo, o come Aurelio?</p>
+  </div>
+</section>
+
+</main>
+<footer>Novellieri a confronto · la missione della classe</footer>
+
+<script>
+  // Tabs
+  document.querySelectorAll('.tabs').forEach(function(bar){
+    bar.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        bar.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); });
+        btn.classList.add('on');
+        var sec = bar.parentElement;
+        sec.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('on'); });
+        document.getElementById(btn.dataset.p).classList.add('on');
+      });
+    });
+  });
+
+  // Audio (lettura ad alta voce del browser)
+  var canSpeak = 'speechSynthesis' in window;
+  if (!canSpeak) { var w = document.getElementById('speechWarn'); if (w) w.style.display = 'block'; }
+  document.querySelectorAll('.listen').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (!canSpeak) return;
+      if (btn.classList.contains('stop')) { speechSynthesis.cancel(); btn.classList.remove('stop'); return; }
+      speechSynthesis.cancel();
+      document.querySelectorAll('.listen.stop').forEach(function(x){ x.classList.remove('stop'); });
+      var u = new SpeechSynthesisUtterance(btn.dataset.speak);
+      u.lang = btn.dataset.lang; u.rate = 0.92;
+      btn.classList.add('stop');
+      u.onend = function(){ btn.classList.remove('stop'); };
+      speechSynthesis.speak(u);
+    });
+  });
+
+  // Quiz
+  document.querySelectorAll('.q[data-ans]').forEach(function(q){
+    var ans = parseInt(q.dataset.ans, 10);
+    var fb = q.querySelector('.fb');
+    q.querySelectorAll('.opts button').forEach(function(b, i){
+      b.addEventListener('click', function(){
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        if (i === ans) { b.classList.add('ok'); fb.textContent = 'Bravi! Risposta giusta. +10 punti'; fb.className = 'fb ok'; }
+        else { b.classList.add('no'); q.querySelectorAll('.opts button')[ans].classList.add('ok'); fb.textContent = 'Non proprio: la risposta giusta è evidenziata.'; fb.className = 'fb no'; }
+      });
+    });
+  });
+
+  // Storyboard
+  var scenes = document.querySelectorAll('.scene'), dots = document.getElementById('dots'), cur = 0, timer = null;
+  scenes.forEach(function(_, i){ var d = document.createElement('i'); if (i === 0) d.className = 'on'; dots.appendChild(d); });
+  function show(i){ cur = (i + scenes.length) % scenes.length; scenes.forEach(function(s, j){ s.classList.toggle('on', j === cur); }); dots.querySelectorAll('i').forEach(function(d, j){ d.classList.toggle('on', j === cur); }); }
+  document.getElementById('nextBtn').addEventListener('click', function(){ show(cur + 1); });
+  document.getElementById('playBtn').addEventListener('click', function(){
+    if (timer) { clearInterval(timer); timer = null; this.textContent = '▶ Play'; return; }
+    this.textContent = '⏸ Pausa';
+    timer = setInterval(function(){ show(cur + 1); }, 3500);
+  });
+
+  // Barra di avanzamento
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('bar').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Work – Novellieri a confronto (per i docenti)</title>
+<style>
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--teal:#2A9D8F;--sun:#F4A261;--rose:#E76F51;--leaf:#6A994E;--ink:#1f2933;--muted:#5b6670;--soft:#f3f7fb;--line:#dbe4ee}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f6f8fb;line-height:1.65}
+  header{background:var(--navy);color:#fff;padding:36px 24px;text-align:center}
+  header .tag{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+  header h1{margin:10px 0 6px;font-size:28px}
+  header p{margin:0 auto;max-width:700px;opacity:.9}
+  nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px}
+  nav a{color:var(--navy);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;font-weight:600}
+  nav a:hover{background:var(--soft)}
+  nav a.pg{background:var(--teal);color:#fff}
+  main{max-width:920px;margin:0 auto;padding:12px 20px 40px}
+  section{background:#fff;border-radius:14px;padding:28px 30px;margin:22px 0;box-shadow:0 2px 10px rgba(16,42,67,.06)}
+  h2{color:var(--navy);font-size:24px;margin:0 0 6px}
+  h3{color:var(--blue);font-size:18px;margin:24px 0 8px}
+  h4{color:var(--navy);margin:14px 0 4px}
+  .lead{color:var(--muted);margin:0 0 18px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--navy)}
+  .box{border-radius:10px;padding:13px 16px;margin:14px 0;font-size:15px}
+  .box.idea{background:#eef7f5;border-left:5px solid var(--teal)}
+  .box.warn{background:#fdf0ed;border-left:5px solid var(--rose)}
+  .box.tip{background:#fff7ec;border-left:5px solid var(--sun)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+  .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .card p{font-size:14px;color:var(--muted);margin:0}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;background:var(--blue);margin-right:6px}
+  .pill.t{background:var(--teal)} .pill.s{background:var(--sun);color:#3d2a12} .pill.r{background:var(--rose)} .pill.g{background:var(--leaf)}
+  footer{text-align:center;color:#8a949e;font-size:13px;padding:20px}
+  @media print{nav{display:none} section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">Documento per i docenti</div>
+  <h1>Project Work: Novellieri a confronto</h1>
+  <p>Boccaccio, Chaucer e l'Intelligenza Artificiale · AI Literacy e DigComp 3.0</p>
+</header>
+<nav>
+  <a href="#inquadramento">Contesto</a>
+  <a href="#obiettivi">Obiettivi</a>
+  <a href="#fasi">Fasi</a>
+  <a href="#valutazione">Valutazione</a>
+  <a href="#sicurezza">Sicurezza e copyright</a>
+  <a class="pg" href="classe.html">Pagina per le classi →</a>
+</nav>
+<main>
+
+<section id="inquadramento">
+  <h2>A. Inquadramento e contesto</h2>
+  <p class="lead">Un percorso interdisciplinare di italiano, inglese ed educazione civica.</p>
+  <table>
+    <tr><th>Voce</th><th>Dettaglio</th></tr>
+    <tr><td>Ordine e grado</td><td>Secondaria di secondo grado, classi terze: 3A indirizzo classico e 3B liceo linguistico.</td></tr>
+    <tr><td>Destinatari</td><td>18 studenti del classico e 13 del linguistico, lavoro in gruppi cooperativi. Misure per DSA e BES: tempi estesi, schemi e mappe concettuali, testi semplificati.</td></tr>
+    <tr><td>Disciplina</td><td>Percorso interdisciplinare: italiano, inglese, educazione civica.</td></tr>
+    <tr><td>Durata</td><td>7 ore per classe, più un'ora di confronto a classi aperte.</td></tr>
+    <tr><td>Vincoli</td><td>LIM o PC di laboratorio. Strumenti di IA solo con account istituzionali o servizi conformi all'età, dopo verifica di termini d'uso e informativa privacy. Nei prompt nessun dato personale degli studenti.</td></tr>
+  </table>
+</section>
+
+<section id="obiettivi">
+  <h2>B. Obiettivi e competenze</h2>
+  <h3>Obiettivi disciplinari</h3>
+  <ul>
+    <li><b>Italiano:</b> riconoscere la cornice narrativa del <i>Decameron</i> (la peste del 1348, la brigata, le dieci giornate) e confrontarla con quella dei <i>Canterbury Tales</i>. Analizzare Federigo degli Alberighi (V,9) e il racconto di Arveragus e Dorigen su nobiltà d'animo e figura femminile.</li>
+    <li><b>Inglese:</b> leggere brani di Chaucer in Middle English con glossario, confrontarli con una resa moderna, riflettere sulle scelte del traduttore.</li>
+    <li><b>Educazione civica:</b> riconoscere i limiti dell'IA generativa (allucinazioni, bias, citazioni inventate), capire diritto d'autore e citazione delle fonti, verificare le informazioni.</li>
+  </ul>
+  <h3>Raccordo DigComp 3.0 e AI Literacy</h3>
+  <div class="grid">
+    <div class="card"><h4>Informazione e dati</h4><p>Valutare criticamente gli output dell'IA e confrontarli con le fonti primarie.</p></div>
+    <div class="card"><h4>Comunicazione e collaborazione</h4><p>Lavoro di gruppo e registro condiviso dei prompt.</p></div>
+    <div class="card"><h4>Creazione di contenuti</h4><p>Confronto scritto e presentazione, con attribuzione delle fonti.</p></div>
+    <div class="card"><h4>Sicurezza</h4><p>Protezione dei dati personali e comprensione del trattamento da parte dei servizi di IA.</p></div>
+    <div class="card"><h4>Risoluzione di problemi</h4><p>Riformulare i prompt in modo iterativo quando l'output non è adeguato.</p></div>
+  </div>
+  <p><b>Metodologia:</b> cooperative learning e project-based learning, con una fase finale di debate.</p>
+</section>
+
+<section id="fasi">
+  <h2>C. Articolazione operativa</h2>
+  <table>
+    <tr><th>Sessione</th><th>Durata</th><th>Attività</th></tr>
+    <tr><td><span class="pill">1</span> Introduzione</td><td>2 h</td><td>Brainstorming su che cos'è un'IA generativa. Lettura del Proemio del <i>Decameron</i> e del <i>General Prologue</i> dei <i>Canterbury Tales</i>.</td></tr>
+    <tr><td><span class="pill t">2</span> Interagire con l'IA</td><td>2 h</td><td>I gruppi usano l'IA come tutor. Tre prompt di livello crescente (generico, con contesto, con ruolo). Registro dei prompt in un documento condiviso.</td></tr>
+    <tr><td><span class="pill s">3</span> Verifica e riflessione</td><td>1 h</td><td>Ricerca di allucinazioni, analisi dei bias, discussione su diritto d'autore e citazione. Compilazione del registro di verifica.</td></tr>
+    <tr><td><span class="pill r">4</span> Prodotto</td><td>2 h</td><td>Ogni gruppo presenta un breve confronto Boccaccio–Chaucer, costruito con l'IA e verificato. Debate interno sulla tesi: "Il lavoro critico sul testo può essere delegato all'IA?".</td></tr>
+    <tr><td><span class="pill g">5</span> Debate a classi aperte</td><td>1 h</td><td>Confronto con la 3D del liceo delle scienze umane. Domanda: "L'IA può insegnare la letteratura?". La giuria valuta con una griglia semplificata.</td></tr>
+  </table>
+  <div class="box tip"><b>Indicazione:</b> la pagina per le classi (classe.html) contiene testi, ascolto audio e attività per ogni sessione. Mostrate la pagina in LIM o inviate il link agli studenti.</div>
+</section>
+
+<section id="valutazione">
+  <h2>D. Valutazione</h2>
+  <p class="lead">Rubrica a quattro livelli su processo, prodotto e metacognizione.</p>
+  <table>
+    <tr><th>Dimensione</th><th>Iniziale</th><th>Base</th><th>Intermedio</th><th>Avanzato</th></tr>
+    <tr><td><b>Processo</b> (prompt, registro, verifiche)</td><td>Prompt generici, registro incompleto</td><td>Tre livelli di prompt, registro parziale</td><td>Prompt con ruolo, registro completo</td><td>Prompt raffinati, errori corretti e documentati</td></tr>
+    <tr><td><b>Prodotto</b> (accuratezza, fonti, originalità)</td><td>Confronto generico, fonti assenti</td><td>Confronto corretto, fonti parziali</td><td>Confronto argomentato, fonti citate</td><td>Confronto originale, fonti precise, tesi chiara</td></tr>
+    <tr><td><b>Metacognizione</b> (autovalutazione, riflessione)</td><td>Autovalutazione assente</td><td>Autovalutazione essenziale</td><td>Autovalutazione con esempi</td><td>Riflessione critica sui limiti dell'IA</td></tr>
+  </table>
+  <div class="box idea"><b>Griglia per la giuria (Sessione 5):</b> chiarezza dell'argomentazione · uso delle fonti citate · capacità di rispondere alle domande. Punteggio da 1 a 4 per criterio.</div>
+</section>
+
+<section id="sicurezza">
+  <h2>E. Sicurezza, copyright e uso critico dell'IA</h2>
+  <div class="box warn"><b>Privacy:</b> nei prompt non devono comparire nomi, cognomi o dati personali degli studenti. Verificate i termini d'uso dello strumento scelto e la sua età minima.</div>
+  <div class="box warn"><b>Copyright:</b> i testi originali di Boccaccio e Chaucer sono di pubblico dominio. Le traduzioni moderne protette non vanno riprodotte: il materiale usa rese originali. Ogni brano va sempre citato con autore, opera ed edizione.</div>
+  <div class="box idea"><b>Uso critico:</b> l'IA è un tutor da interrogare, non un'autorità. La decisione finale su che cosa accettare resta agli studenti e al docente.</div>
+  <h3>Note sui testi</h3>
+  <ul>
+    <li><b>Boccaccio:</b> il testo originale di Federigo degli Alberighi è di pubblico dominio. Prima della distribuzione, confrontatelo con un'edizione critica.</li>
+    <li><b>Chaucer:</b> il racconto è di pubblico dominio. Nella pagina per le classi i passi sono selezionati, e le parti omesse sono riassunte.</li>
+  </ul>
+</section>
+
+</main>
+<footer>Project Work · Novellieri a confronto · AI Literacy e DigComp 3.0</footer>
+</body>
+</html>
